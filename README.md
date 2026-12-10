@@ -2,13 +2,13 @@
 
 This project automates API testing for the Employee Managament collections using Postman CLI and Github actions.
 
-##Pre-requisites
+## Pre-requisites
 - A postman account with collection id.
   
-##Setup Instructions
+## Setup Instructions
 - Create a workflow profile in .github/workflows/postman-test.yaml
 - Ensure to copy the Postman API key & save it as a secret in a repository setting.
 
-##Project Execution Results
+## Project Execution Results
   ![API Test Result](images/APITestResult.png)
 
