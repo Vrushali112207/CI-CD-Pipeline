@@ -1,2 +1,11 @@
-# AI-Prompts
-AI Prompt Repository
+# Postman API Automation 
+
+This project automates API testing for the Employee Mangament collections using Postman CLI and Github actions.
+
+##Pre-requisites
+- A postman account with collection id.
+
+  ##Setup Instructuions
+- Create a workflow profile in .github/workflows/postman-test.yaml
+- Ensure to copy the postman API key & save it as a secret in a repository setting.
+
