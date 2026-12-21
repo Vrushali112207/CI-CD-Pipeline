@@ -21,8 +21,7 @@ jobs:
           postman collection run "54500703-2f543094-4c1c-4d2e-b2d4-a98964cfcd50" --verbose
   deploy:
     needs: automated-api-tests
-    environment: 
-    name: github-pages
+    environment: github-pages
     runs-on: windows-latest
     steps:
      - uses: actions/upload-pages-artifact@v3
