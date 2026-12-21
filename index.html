@@ -1,12 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Page Title</title>
+<title>Doc-as-Code</title>
 </head>
 <body>
+<p>
+  <a href="https://vrushali112207.github.io/CI-CD-Pipeline/" target="_blank">
+    Live Site
+  </a>
+</p>
 
-<h1>This is a Heading</h1>
-<p>This is a paragraph.</p>
+<h1>Postman API Automation</h1>
 
+<p>
+  This project automates API testing for the Employee Management
+  collections using Postman CLI and GitHub Actions.
+</p>
+
+<h2>Pre-requisites</h2>
+
+<ul>
+  <li>A Postman account with Collection ID.</li>
+</ul>
+
+<h2>Setup Instructions</h2>
+
+<ul>
+  <li>Create a workflow profile in <code>.github/workflows/postman-test.yaml</code>.</li>
+  <li>Copy the Postman API key and save it as a secret in the repository settings.</li>
+  <li>Click on <strong>Actions</strong>.</li>
+  <li>Click on <strong>Update postman-test.yaml</strong> file.</li>
+  <li>Click <strong>Re-run all jobs</strong>.</li>
+  <li>Observe the tests running in the background.</li>
+  <li>If all the steps run successfully, the status is displayed as <strong>Success</strong>.</li>
+  <li>
+    To verify that the pipeline automatically deploys GitHub Pages,
+    go to <strong>Settings → Pages</strong> from the left sidebar
+    to find the published page.
+  </li>
+</ul>
+
+<h2>Project Execution Results</h2>
+
+<img
+  src="images/APITestResult.png"
+  alt="API Test Result"
+  width="800"
+/>
 </body>
 </html>
