@@ -13,7 +13,8 @@ This project automates API testing for the Employee Management collections using
 - Click Re-run all jobs
 - Observe the tests running in background.
 - If all the steps runs properly, a status is displayed as 'Success'
-
+- To verify pipeline automatically deploys the GitHub pages go to Settings -> Select Pages from the left bar to find the published Page.
+   
 ## Project Execution Results
   ![API Test Result](images/APITestResult.png)
 
