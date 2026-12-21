@@ -16,7 +16,7 @@ jobs:
         run: |
           postman collection run "54500703-2f543094-4c1c-4d2e-b2d4-a98964cfcd50" --verbose
      permissions:
-     contents: read
-     id token: write
-     pages: write
+       contents: read
+      id-token: write
+      pages: write
           
