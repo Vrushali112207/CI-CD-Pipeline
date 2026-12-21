@@ -1,52 +1,30 @@
-
 name: Automated API tests using Postman CLI
 
 on: push
 
 permissions:
-  contents: read
-  id-token: write
-  pages: write
-
+      contents: read
+      id-token: write
+      pages: write
 jobs:
   automated-api-tests:
     runs-on: windows-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - name: Install Postman CLI
         run: |
-          powershell.exe -NoProfile -InputFormat None -ExecutionPolicy Bypass -Command "[System.Net.ServicePointManager]::SecurityProtocol = 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://dl-cli.pstmn.io/install/win64.ps1'))"
-
+          powershell.exe -NoProfile -InputFormat None -ExecutionPolicy AllSigned -Command "[System.Net.ServicePointManager]::SecurityProtocol = 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://dl-cli.pstmn.io/install/win64.ps1'))"
       - name: Login to Postman CLI
-        run: postman login --with-api-key $env:POSTMAN_API_KEY
-        env:
-          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
-
+        run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
       - name: Run API tests
         run: |
           postman collection run "54500703-2f543094-4c1c-4d2e-b2d4-a98964cfcd50" --verbose
-
   deploy:
     needs: automated-api-tests
-    environment:
-      name: github-pages
-    runs-on: ubuntu-latest
-
+    environment: github-pages
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Build Jekyll site
-        uses: actions/jekyll-build-pages@v1
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./_site
-
-      - name: Deploy Pages
-        uses: actions/deploy-pages@v4
+     - uses: actions/upload-pages-artifact@v3
+       with:
+        path: . 
+     - uses: actions/deploy-pages@v4
