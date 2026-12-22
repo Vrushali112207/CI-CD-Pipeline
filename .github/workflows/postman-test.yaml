@@ -18,4 +18,11 @@ jobs:
         run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
       - name: Run API tests
         run: |
-          postman collection run "54500703-2f543094-4c1c-4d2e-b2d4-a98964cfcd50" --verbose
+          postman collection run "54500703-2f543094-4c1c-4d2e-b2d4-a98964cfcd50" --verbose 
+      - name: Upload Artifacts
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
