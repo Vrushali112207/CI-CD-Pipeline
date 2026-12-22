@@ -1,6 +1,6 @@
-# Postman API Automation 
-
-This project automates API testing for the Employee Management collections using Postman CLI and Github actions.
+This project automates API testing within a continuous integration and 
+delivery pipeline, executing collection tests automatically via GitHub
+Actions and Postman CLI.
 
 ## Pre-requisites
 - A postman account with collection id.
