@@ -10,7 +10,7 @@ jobs:
   automated-api-tests:
     runs-on: windows-latest
     environment:
-    name: github-pages
+        name: github-pages
     steps:
       - uses: actions/checkout@v4
       - name: Install Postman CLI
